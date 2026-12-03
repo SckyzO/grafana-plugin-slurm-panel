@@ -258,7 +258,7 @@ package: $(if $(SIGNED),deps,build) ## Package dist/ as the archive a release pu
 	  && printf %s "$$name" > .artifacts/zipname \
 	  && echo "packaged plugins/nodegrid-panel/.artifacts/$$name"'
 
-validate: package ## Run Grafana's official plugin validator on that archive (SOURCE_URI= to compare it with the source)
+validate: package ## Run Grafana's official plugin validator on that archive (SOURCE_URI= to compare it with the source, VERSION_CHECK=1 to check the version against grafana.com)
 	@# On the archive a release would publish, not on a different one built
 	@# for the occasion: validating something other than what ships proves
 	@# nothing about what ships.
@@ -267,7 +267,12 @@ validate: package ## Run Grafana's official plugin validator on that archive (SO
 	@# .../tree/<branch or tag> URL. Given it, the validator clones that ref
 	@# and runs the analyzers that compare the archive with its source, which
 	@# the review will run whether or not they were tried first.
-	$(COMPOSE) run --rm validator $(if $(SOURCE_URI),-sourceCodeUri '$(SOURCE_URI)') \
+	@#
+	@# VERSION_CHECK=1 also checks the version is greater than the one on
+	@# grafana.com. Off otherwise: between two releases no archive passes it.
+	@# The release workflow turns it on; dev/validator/ says more.
+	$(COMPOSE) run --rm validator $(if $(VERSION_CHECK),,-config /config/without-version-check.yaml) \
+	  $(if $(SOURCE_URI),-sourceCodeUri '$(SOURCE_URI)') \
 	  "/archive/$$(cat plugins/nodegrid-panel/.artifacts/zipname)"
 
 package-check: build ## Prove that a signed dist/ reaches the archive with its manifest
