@@ -29,6 +29,15 @@ updates:
     commit-message:
       prefix: chore
       include: scope
+    ignore:
+      # @grafana/eslint-config sets the rules the scaffold lints with, and
+      # 10.0.0 is built and tested against @stylistic/eslint-plugin 5. Its
+      # `type-annotation-spacing` options include `arrow`, which 6 removed,
+      # so with 6 installed ESLint refuses the whole config and `make lint`
+      # fails before reading a file. Delete this entry when a release of
+      # @grafana/eslint-config moves to 6.
+      - dependency-name: '@stylistic/eslint-plugin'
+        update-types: ['version-update:semver-major']
     groups:
       unit-test:
         patterns: ['@testing-library/*', 'jest*', '@types/jest']
