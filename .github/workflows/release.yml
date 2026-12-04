@@ -106,13 +106,15 @@ jobs:
       # Packages the archive and its SHA1, then runs Grafana's own validator
       # against that archive rather than against a fresh one. SIGNED=1 when
       # signing: without it, packaging rebuilds dist/ and the build empties
-      # it, manifest included.
+      # it, manifest included. VERSION_CHECK=1 here only: the version must be
+      # greater than the one on grafana.com, which no archive built between
+      # two releases is, so CI leaves it off.
       - name: Package and validate
         run: |
           if [ "$HAS_SIGNING_TOKEN" = true ]; then
-            make validate SIGNED=1
+            make validate SIGNED=1 VERSION_CHECK=1
           else
-            make validate
+            make validate VERSION_CHECK=1
           fi
 
       - id: artifact
