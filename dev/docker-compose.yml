@@ -139,6 +139,7 @@ services:
     image: grafana/plugin-validator-cli:v0.54.0
     volumes:
       - ../plugins/nodegrid-panel/.artifacts:/archive:ro
+      - ./validator:/config:ro
 
 volumes:
   root-node-modules:

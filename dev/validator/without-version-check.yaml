@@ -1,0 +1,15 @@
+# Grafana's default validator settings, with one analyzer off: `version`,
+# which fails any archive whose version is not greater than the one already
+# published on grafana.com. Between two releases that is every archive CI
+# builds, so on a pull request it reports nothing but the date of the last
+# release. The release workflow runs without this file (VERSION_CHECK=1),
+# where the check means something: a tag that forgot to raise the version.
+global:
+  enabled: true
+  severity: warning
+  jsonOutput: false
+  reportAll: false
+
+analyzers:
+  version:
+    enabled: false
