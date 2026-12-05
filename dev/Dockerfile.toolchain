@@ -21,7 +21,7 @@ FROM node:24.23.0-bookworm-slim
 # to, not the caret range in package.json. Playwright refuses a browser build
 # that does not match the driver, so the two are bumped together or not at
 # all.
-ARG PLAYWRIGHT_VERSION=1.63.0
+ARG PLAYWRIGHT_VERSION=1.65.1
 ARG PNPM_VERSION=12.4.1
 ARG UID=1000
 ARG GID=1000
