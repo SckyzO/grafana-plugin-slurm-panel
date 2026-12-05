@@ -53,6 +53,21 @@ updates:
       # the same change that moves the image to a new Node major.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # React comes from Grafana at runtime; the copy in package.json is the
+      # one typecheck and Jest run against. The Grafana versions plugin.json
+      # accepts (>=12.3.0) run two majors, 18.3 up to 13.1 and 19.2 from 13.2,
+      # so that copy stays on the older one, as the design spec records:
+      # types from 19 would accept APIs that 18 lacks, and typecheck and Jest
+      # would pass them. Delete these four entries in the change that raises
+      # grafanaDependency to a Grafana that ships React 19.
+      - dependency-name: 'react'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-dom'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/react'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/react-dom'
+        update-types: ['version-update:semver-major']
     groups:
       unit-test:
         patterns: ['@testing-library/*', 'jest*', '@types/jest']
@@ -63,10 +78,8 @@ updates:
         dependency-type: production
         update-types: [minor, patch]
       react:
-        # Minor and patch only, deliberately. React's major is not this
-        # project's to choose: Grafana supplies the running React instance and
-        # a plugin that bundles a different major breaks at runtime. React 19
-        # arrives when Grafana's own scaffold moves, not when npm does.
+        # Minor and patch only; majors are ignored above. The four move
+        # together: Jest cannot load react 19 against react-dom 18.
         patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
         update-types: [minor, patch]
 
