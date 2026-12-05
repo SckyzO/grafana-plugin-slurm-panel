@@ -38,6 +38,14 @@ updates:
       # @grafana/eslint-config moves to 6.
       - dependency-name: '@stylistic/eslint-plugin'
         update-types: ['version-update:semver-major']
+      # ESLint 10 removed `context.getFilename()`, and eslint-plugin-react,
+      # which @grafana/eslint-config requires, still calls it: with 10
+      # installed, `make lint` fails while loading `react/display-name`. Its
+      # latest release, 7.37.5, declares ESLint up to ^9.7, so this is not
+      # ours to fix. Delete this entry when a release of eslint-plugin-react
+      # accepts ESLint 10.
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
     groups:
       unit-test:
         patterns: ['@testing-library/*', 'jest*', '@types/jest']
