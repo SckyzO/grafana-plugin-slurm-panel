@@ -204,8 +204,8 @@ importers:
         specifier: ^10.0.2
         version: 10.0.2(@stylistic/eslint-plugin@5.10.0(eslint@9.39.5(supports-color@8.1.1)))(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.2))(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.2))(@typescript-eslint/parser@8.74.0(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.2))(eslint-config-prettier@10.1.9(eslint@9.39.5(supports-color@8.1.1)))(eslint-plugin-jsdoc@65.6.2(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typescript@5.9.2))(eslint-plugin-react-hooks@7.1.1(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-react@7.37.5(eslint@9.39.5(supports-color@8.1.1)))(eslint@9.39.5(supports-color@8.1.1))(typescript@5.9.2)
       '@grafana/plugin-e2e':
-        specifier: ^3.12.0
-        version: 3.12.0(@playwright/test@1.65.1)
+        specifier: ^4.1.1
+        version: 4.1.1(@playwright/test@1.65.1)
       '@grafana/react-detect':
         specifier: 0.7.2
         version: 0.7.2(eslint@9.39.5(supports-color@8.1.1))(supports-color@8.1.1)(typanion@3.14.0)(typescript@5.9.2)
@@ -781,9 +781,6 @@ packages:
       react: '>=19'
       react-dom: '>=19'
 
-  '@grafana/e2e-selectors@13.2.0-30594044109':
-    resolution: {integrity: sha512-CRN0CTsSkAC3qQvufbR7duUzSX2Jfgc/g5ap+eSrjcFcS+vAVUDGfQVLK6y5ojN+B0gATNIbmVlCGngQxmm+eA==}
-
   '@grafana/e2e-selectors@13.3.2':
     resolution: {integrity: sha512-vVb/6u+49u4hitn9eHgtJONzIrIiw8O36hdUQqy+D1MXikclD7pdxSSOKigABX9Tdt50KhlNwmTtg6EwB4yk/w==}
 
@@ -811,9 +808,9 @@ packages:
     peerDependencies:
       react: '>=19'
 
-  '@grafana/plugin-e2e@3.12.0':
-    resolution: {integrity: sha512-GlB64mpsehUk+zF/gIX6hJdq337EOjl8+71czw8qxA833rKvdurF8cDgbnhlVq6Lup0rqCA33yrycaBuTMwyaQ==}
-    engines: {node: '>=20 <=24'}
+  '@grafana/plugin-e2e@4.1.1':
+    resolution: {integrity: sha512-wKv2dYbfDibBOWlyfBoiyISFeMtCZFnump5OUjkSe1hFvkKyqZ3f7RW3YJBhsZl7ypctEFm0o6DPUME+EYgmiw==}
+    engines: {node: '>=22'}
     peerDependencies:
       '@axe-core/playwright': ^4.11.1
       '@playwright/test': ^1.52.0
@@ -6269,10 +6266,6 @@ snapshots:
       - supports-color
       - typescript
 
-  '@grafana/e2e-selectors@13.2.0-30594044109':
-    dependencies:
-      semver: 7.8.5
-
   '@grafana/e2e-selectors@13.3.2':
     dependencies:
       semver: 7.8.5
@@ -6336,9 +6329,8 @@ snapshots:
       - supports-color
       - typescript
 
-  '@grafana/plugin-e2e@3.12.0(@playwright/test@1.65.1)':
+  '@grafana/plugin-e2e@4.1.1(@playwright/test@1.65.1)':
     dependencies:
-      '@grafana/e2e-selectors': 13.2.0-30594044109
       '@playwright/test': 1.65.1
       yaml: 2.9.0
 
