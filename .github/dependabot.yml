@@ -46,6 +46,13 @@ updates:
       # accepts ESLint 10.
       - dependency-name: 'eslint'
         update-types: ['version-update:semver-major']
+      # @types/node describes the Node that runs the build, the tests and
+      # the e2e driver: the toolchain image's, held at 24 by the docker
+      # entry below. Types from a later major would accept calls that Node
+      # does not have, and typecheck would pass them. Delete this entry in
+      # the same change that moves the image to a new Node major.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       unit-test:
         patterns: ['@testing-library/*', 'jest*', '@types/jest']
